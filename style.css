@@ -43,7 +43,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
 
 /* ---------- Sidebar ---------- */
 .sidebar {
-  background: var(--sun);
+  background: #ffffff;
   padding: 2.5rem 2rem 3rem;
   position: sticky;
   top: 0;
