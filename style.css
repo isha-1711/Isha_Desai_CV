@@ -59,7 +59,7 @@ h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
   aspect-ratio: 4 / 5;
   margin: 0 auto 1.75rem;
   border-radius: 999px 999px 24px 24px;   /* arch shape */
-  background: var(--cream);
+  background: #ffffff;
   overflow: hidden;
   box-shadow: 8px 8px 0 var(--sun-deep);
   display: grid;
