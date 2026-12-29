@@ -2,7 +2,7 @@
 :root {
   --butter: #ffffff;        /* page background */
   --cream: #fffdf2;         /* main reading surface */
-  --sun: #ffe58a;           /* sidebar fill, highlights */
+  --sun: #ffffff;           /* sidebar fill, highlights */
   --sun-deep: #f3d765;      /* lines, markers */
   --ink: #3a3015;           /* text */
   --ink-soft: #6e6035;      /* secondary text */
