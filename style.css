@@ -1,51 +1,36 @@
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #ffffff;
-  --line: #d9d9d9;
-  --line-dark: #000000;
-  --ink: #000000;
-  --ink-soft: #000000;
-  --link: #000000;
+  --butter: #ffffff;        /* page background */
+  --cream: #ffffff;         /* main reading surface */
+  --sun: #ffffff;           /* sidebar fill, highlights */
+  --sun-deep: #f3d765;      /* lines, markers */
+  --ink: #3a3015;           /* text */
+  --ink-soft: #6e6035;      /* secondary text */
+  --link: #7a5a00;
 
-  --font-head: "Times New Roman", Times, Georgia, serif;
-  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Lora", Georgia, "Times New Roman", serif;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  background-color: #ffffff;
-  color: #000000;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; background: #ffffff; }
 
 body {
   margin: 0;
   background: #ffffff;
-  color: #000000;
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 1.02rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: #000000;
-  text-decoration: underline;
-  text-decoration-color: #000000;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-a:hover { background: #ffffff; text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid #000000; outline-offset: 2px; }
+a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { background: #ffffff; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 
-h1, h2, h3 {
-  font-family: var(--font-head);
-  color: #000000;
-  background: #ffffff;
-  line-height: 1.25;
-  margin: 0;
-}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; margin: 0; }
 
 /* ---------- Page layout ---------- */
 .page {
@@ -60,7 +45,6 @@ h1, h2, h3 {
 /* ---------- Sidebar ---------- */
 .sidebar {
   background: #ffffff;
-  border-right: 1px solid var(--line);
   padding: 2.25rem 1.5rem 2.5rem;
   position: sticky;
   top: 0;
@@ -68,13 +52,13 @@ h1, h2, h3 {
   max-height: 100vh;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--line-dark) #ffffff;
+  scrollbar-color: var(--sun-deep) #ffffff;
 }
 
 .sidebar::-webkit-scrollbar { width: 4px; }
 .sidebar::-webkit-scrollbar-track { background: #ffffff; }
 .sidebar::-webkit-scrollbar-thumb {
-  background: var(--line-dark);
+  background: var(--sun-deep);
   border-radius: 999px;
 }
 
@@ -84,20 +68,19 @@ h1, h2, h3 {
   max-width: 185px;
   aspect-ratio: 4 / 5;
   margin: 0 auto 1.4rem;
-  border-radius: 999px 999px 20px 20px;
+  border-radius: 999px 999px 24px 24px;   /* arch shape */
   background: #ffffff;
-  border: 1px solid var(--line-dark);
-  box-shadow: none;
   overflow: hidden;
+  box-shadow: 8px 8px 0 var(--sun-deep);
   display: grid;
   place-items: center;
 }
-.photo::before {
+.photo::before {                          /* shows if no image is added yet */
   content: attr(data-initials);
   font-family: var(--font-head);
   font-weight: 700;
   font-size: 2.75rem;
-  color: #000000;
+  color: var(--sun-deep);
 }
 .photo img {
   position: absolute;
@@ -108,36 +91,21 @@ h1, h2, h3 {
 }
 
 .sidebar h1 { font-size: 1.6rem; font-weight: 700; text-align: center; }
-.role {
-  text-align: center;
-  color: #000000;
-  margin: 0.4rem 0 1.5rem;
-  font-size: 0.92rem;
-}
+.role { text-align: center; color: var(--ink-soft); margin: 0.4rem 0 1.5rem; font-size: 0.92rem; }
 
-.side-block {
-  margin-top: 1.4rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  background: #ffffff;
-}
-.side-block h2 { font-size: 1.05rem; margin-bottom: 0.6rem; color: #000000; }
-.side-block h3 {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: #000000;
-  margin: 0.85rem 0 0.35rem;
-}
+.side-block { margin-top: 1.4rem; padding-top: 1.25rem; border-top: 2px solid var(--sun-deep); }
+.side-block h2 { font-size: 1.05rem; margin-bottom: 0.6rem; color: var(--ink); }
+.side-block h3 { font-size: 0.88rem; font-weight: 500; color: var(--ink-soft); margin: 0.85rem 0 0.35rem; }
 
 .contact { list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
-.contact li { padding: 0.15rem 0; overflow-wrap: anywhere; color: #000000; }
-.contact a { color: #000000; }
+.contact li { padding: 0.15rem 0; overflow-wrap: anywhere; }
+.contact a { color: var(--ink); }
 
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .chips li {
   background: #ffffff;
-  color: #000000;
-  border: 1px solid var(--line);
+  color: var(--ink);
+  border: 1px solid var(--sun-deep);
   border-radius: 999px;
   padding: 0.12rem 0.6rem;
   font-size: 0.82rem;
@@ -152,115 +120,22 @@ h1, h2, h3 {
 
 .main section { margin-bottom: 2.75rem; background: #ffffff; }
 .main section > h2 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 700;
-  margin-bottom: 1.1rem;
-  padding: 0 0 0.35rem;
-  border-radius: 0;
-  border-bottom: 1px solid var(--line-dark);
+  margin-bottom: 1.25rem;
+  display: inline-block;
   background: #ffffff;
-  color: #000000;
-  display: block;
+  color: var(--ink);
+  padding: 0.2rem 0;
 }
 
-.main p { margin: 0 0 0.85rem; max-width: 68ch; color: #000000; }
+.main p { margin: 0 0 0.9rem; max-width: 68ch; }
 
 /* ---------- Timeline (education, research, internships) ---------- */
 .timeline {
   list-style: none;
   margin: 0;
-  padding: 0 0 0 1.5rem;
-  border-left: 1px solid var(--line-dark);
-  background: #ffffff;
+  padding: 0 0 0 1.75rem;
+  border-left: 2px solid var(--sun-deep);
 }
-.timeline > li { position: relative; padding-bottom: 1.75rem; background: #ffffff; }
-.timeline > li:last-child { padding-bottom: 0; }
-.timeline > li::before {
-  content: "";
-  position: absolute;
-  left: calc(-1.5rem - 5px);
-  top: 0.45rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid var(--line-dark);
-  box-shadow: none;
-}
-.when {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #000000;
-  margin-bottom: 0.1rem;
-}
-.timeline h3 { font-size: 1.12rem; font-weight: 600; color: #000000; }
-.where { color: #000000; font-size: 0.93rem; margin: 0.15rem 0 0.45rem !important; }
-
-.timeline ul, .plain {
-  margin: 0.35rem 0 0;
-  padding-left: 1.15rem;
-  max-width: 68ch;
-  color: #000000;
-  background: #ffffff;
-}
-.timeline ul li, .plain li { margin-bottom: 0.35rem; }
-.timeline ul li::marker, .plain li::marker { color: #000000; }
-.plain { margin-top: 0; }
-
-/* ---------- Exam facts ---------- */
-.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-.facts li {
-  background: #ffffff;
-  color: #000000;
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--line-dark);
-  padding: 0.55rem 0.9rem;
-  border-radius: 0 6px 6px 0;
-}
-.facts strong { display: block; font-family: var(--font-head); font-weight: 600; color: #000000; }
-
-/* ---------- Footer ---------- */
-footer {
-  margin-top: 3rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-  background: #ffffff;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  color: #000000;
-  font-size: 0.92rem;
-}
-footer p { margin: 0; }
-
-/* ---------- Tablet and mobile ---------- */
-@media (max-width: 860px) {
-  .page { grid-template-columns: 1fr; }
-  .sidebar {
-    position: static;
-    max-height: none;
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-    padding: 2rem 1.5rem;
-  }
-  .photo { max-width: 170px; }
-}
-
-@media (max-width: 480px) {
-  body { font-size: 0.98rem; }
-  .main { padding: 1.75rem 1.25rem; }
-  .main section > h2 { font-size: 1.35rem; }
-}
-
-/* ---------- Print: save as a clean PDF straight from the browser ---------- */
-@media print {
-  body { background: #ffffff; color: #000000; font-size: 10pt; }
-  .page { display: block; max-width: none; }
-  .sidebar { position: static; max-height: none; border-right: none; border-bottom: 1px solid var(--line); break-after: avoid; }
-  .photo { border-color: var(--line-dark); box-shadow: none; }
-  .main { padding: 1.5rem 0 0; }
-  .timeline > li, .facts li { break-inside: avoid; }
-  a { color: #000000; text-decoration: none; }
-}
+.timeline > li { position:
